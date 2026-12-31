@@ -162,8 +162,8 @@ $oli_pdf_readme = file_get_contents( dirname( __DIR__ ) . '/readme.txt' );
 preg_match( '/^\s*\*\s*Tested up to:\s*(\S+)/m', $oli_pdf_main, $oli_pdf_header_tested );
 preg_match( '/^Tested up to:\s*(\S+)/m', $oli_pdf_readme, $oli_pdf_readme_tested );
 oli_pdf_guard_assert(
-	isset( $oli_pdf_header_tested[1], $oli_pdf_readme_tested[1] ) && $oli_pdf_header_tested[1] === $oli_pdf_readme_tested[1],
-	'Tested up to matches in the plugin header and readme.txt'
+	! isset( $oli_pdf_header_tested[1] ) && isset( $oli_pdf_readme_tested[1] ) && '7.2' === $oli_pdf_readme_tested[1],
+	'Tested up to 7.2 is declared only in readme.txt'
 );
 preg_match( '/^\s*\*\s*Version:\s*(\S+)/m', $oli_pdf_main, $oli_pdf_header_version );
 preg_match( '/^Stable tag:\s*(\S+)/m', $oli_pdf_readme, $oli_pdf_stable );
