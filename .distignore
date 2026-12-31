@@ -31,3 +31,4 @@ TESTING.md
 *.md
 
 vendor/bin
+/.wordpress-org

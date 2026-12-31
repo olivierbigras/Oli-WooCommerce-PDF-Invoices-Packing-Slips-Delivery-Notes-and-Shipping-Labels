@@ -17,3 +17,4 @@ composer.* export-ignore
 package*.json export-ignore
 
 *.md export-ignore
+/.wordpress-org export-ignore
