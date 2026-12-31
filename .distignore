@@ -29,9 +29,13 @@ IMPLEMENTATION_SUMMARY.md
 README.md
 TESTING.md
 *.md
+*.MD
+*.Md
+*.mD
 
 vendor/bin
 /.wordpress-org
 
 # Aucun fichier Markdown dans le paquet de distribution.
 *.markdown
+*.MARKDOWN

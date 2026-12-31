@@ -67,6 +67,40 @@ jobs:
           tools: composer
       - name: Build release zip with vendor
         run: bash tools/build-zip.sh
+      - name: Vérifier absence de fichiers Markdown dans le ZIP
+        run: |
+          python3 - <<'PY'
+          import glob
+          import sys
+          import zipfile
+
+          matches = sorted(glob.glob("dist/oli-pdf-invoices-packing-slips-*.zip"))
+          if not matches:
+              print("::error::ZIP de distribution introuvable")
+              sys.exit(1)
+
+          failed = False
+          for zip_path in matches:
+              try:
+                  archive = zipfile.ZipFile(zip_path)
+              except FileNotFoundError:
+                  print("::error::ZIP de distribution introuvable")
+                  failed = True
+                  continue
+              except zipfile.BadZipFile:
+                  print("::error::ZIP de distribution introuvable")
+                  failed = True
+                  continue
+              with archive:
+                  for name in archive.namelist():
+                      lowered = name.lower()
+                      if lowered.endswith(".md") or lowered.endswith(".markdown"):
+                          print("::error::" + name)
+                          failed = True
+
+          if failed:
+              sys.exit(1)
+          PY
       - name: Confirm vendor is inside the zip
         run: |
           unzip -l dist/oli-pdf-invoices-packing-slips-*.zip | grep vendor/autoload.php
