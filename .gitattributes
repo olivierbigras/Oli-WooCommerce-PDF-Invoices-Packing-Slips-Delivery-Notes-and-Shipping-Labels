@@ -17,7 +17,11 @@ composer.* export-ignore
 package*.json export-ignore
 
 *.md export-ignore
+*.MD export-ignore
+*.Md export-ignore
+*.mD export-ignore
 /.wordpress-org export-ignore
 
 # Aucun fichier Markdown dans le paquet de distribution.
 *.markdown export-ignore
+*.MARKDOWN export-ignore

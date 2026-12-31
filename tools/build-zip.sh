@@ -105,11 +105,14 @@ cd "$DIST_DIR"
 rm -f "$ZIP_PATH"
 zip -r -q "$(basename "$ZIP_PATH")" "$PLUGIN_SLUG"
 
-# Vérifier l'absence de fichiers Markdown dans le ZIP distribué.
+# Vérifier l'absence de fichiers Markdown dans le ZIP distribué (insensible à la casse).
 python3 - "$ZIP_PATH" <<'ENDPY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
-    markdown = [n for n in archive.namelist() if n.lower().endswith(('.md', '.markdown'))]
+    markdown = [
+        n for n in archive.namelist()
+        if n.lower().endswith('.md') or n.lower().endswith('.markdown')
+    ]
 if markdown:
     for name in markdown:
         print('ERREUR : le ZIP de distribution contient ' + name, file=sys.stderr)
