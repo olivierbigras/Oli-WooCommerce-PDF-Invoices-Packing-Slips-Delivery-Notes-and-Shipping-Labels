@@ -105,5 +105,16 @@ cd "$DIST_DIR"
 rm -f "$ZIP_PATH"
 zip -r -q "$(basename "$ZIP_PATH")" "$PLUGIN_SLUG"
 
+# Vérifier l'absence de fichiers Markdown dans le ZIP distribué.
+python3 - "$ZIP_PATH" <<'ENDPY'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    markdown = [n for n in archive.namelist() if n.lower().endswith(('.md', '.markdown'))]
+if markdown:
+    for name in markdown:
+        print('ERREUR : le ZIP de distribution contient ' + name, file=sys.stderr)
+    sys.exit(1)
+ENDPY
+
 echo "Built $ZIP_PATH"
 echo "Contents include vendor/autoload.php, LICENSE.txt, and languages/*.pot"
